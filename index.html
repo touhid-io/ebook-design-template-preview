@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Ebook Template - The Hidden Shelf (FIXED)</title>
+    
+    <!-- Google Fonts - Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Crimson+Pro:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           🎨 FIXED PROFESSIONAL EBOOK TEMPLATE
+           Version: 2.1 - Bug Fixed Edition
+           
+           FIXES APPLIED:
+           - Fixed page overflow issues
+           - Proper A4 dimension handling
+           - Typography scaling corrected
+           - Second page layout fixed
+           - Responsive font sizes adjusted
+           ============================================ */
+
+        /* =============================
+           📐 THEME VARIABLES
+           ============================= */
+        :root {
+            /* === BRAND COLORS === */
+            --primary-color: #1a1a2e;
+            --accent-color: #e94560;
+            --premium-gold: #d4af37;
+            --secondary-dark: #16213e;
+            
+            /* === BACKGROUND PALETTE === */
+            --paper-white: #fffef9;
+            --cream: #faf8f3;
+            --preview-bg: #2d3142;
+            
+            /* === TEXT COLORS === */
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a4a4a;
+            --text-muted: #707070;
+            --text-light: #ffffff;
+            
+            /* === TYPOGRAPHY SYSTEM (FIXED) === */
+            --font-display: 'Cormorant Garamond', serif;
+            --font-serif: 'Crimson Pro', serif;
+            --font-bengali: 'Noto Serif Bengali', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            /* === RESPONSIVE FONT SCALES (PROPERLY CALIBRATED) === */
+            --title-xl: 72px;      /* Fixed for front cover */
+            --title-lg: 48px;      /* Fixed for section headings */
+            --title-md: 36px;      /* Fixed for subsections */
+            --title-sm: 24px;      /* New: smaller headings */
+            --body-lg: 16px;       /* Reduced from 18px */
+            --body-md: 14px;       /* Reduced from 16px */
+            --body-sm: 12px;       /* Reduced from 14px */
+            --caption: 11px;       /* Reduced from 12px */
+            --micro: 9px;          /* Reduced from 10px */
+            
+            /* === SPACING SYSTEM (TIGHTENED) === */
+            --space-1: 6px;        /* Reduced from 8px */
+            --space-2: 12px;       /* Reduced from 16px */
+            --space-3: 18px;       /* Reduced from 24px */
+            --space-4: 24px;       /* Reduced from 32px */
+            --space-5: 36px;       /* Reduced from 48px */
+            --space-6: 48px;       /* Reduced from 64px */
+            --space-7: 72px;       /* Reduced from 96px */
+            
+            /* === PRINT MARGINS === */
+            --bleed: 3mm;
+            --safe-margin: 15mm;   /* Increased for better fit */
+            --gutter-margin: 18mm;
+            
+            /* === SHADOWS & EFFECTS === */
+            --shadow-soft: 0 2px 12px rgba(0,0,0,0.08);
+            --shadow-medium: 0 4px 20px rgba(0,0,0,0.15);
+            --shadow-hard: 0 8px 32px rgba(0,0,0,0.25);
+        }
+
+        /* =============================
+           🔧 BASE RESET & SETUP
+           ============================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-bengali);
+            background: var(--preview-bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+            min-height: 100vh;
+        }
+
+        /* =============================
+           📄 A4 PAGE FOUNDATION (FIXED)
+           ============================= */
+        .page {
+            width: 210mm;
+            height: 297mm;
+            background: var(--paper-white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-hard);
+            page-break-after: always;
+            animation: pageLoad 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes pageLoad {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =============================
+           🎨 FRONT COVER - EDITORIAL STYLE
+           ============================= */
+        .front-cover {
+            background: linear-gradient(165deg, 
+                var(--paper-white) 0%, 
+                var(--cream) 100%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0;
+            position: relative;
+            border: var(--bleed) solid var(--primary-color);
+            outline: 2px solid var(--premium-gold);
+            outline-offset: -10px;
+        }
+
+        /* === Decorative Corner Flourishes === */
+        .cover-flourish {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--premium-gold);
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .flourish-tl {
+            top: var(--space-4);
+            left: var(--space-4);
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .flourish-br {
+            bottom: var(--space-4);
+            right: var(--space-4);
+            border-left: none;
+            border-top: none;
+        }
+
+        /* === Header Brand Section === */
+        .cover-header {
+            padding: var(--space-5) var(--space-4) 0;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .publisher-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 6px var(--space-3);
+            font-family: var(--font-sans);
+            font-size: var(--micro);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-radius: 2px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .publisher-badge::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 2px;
+            background: var(--premium-gold);
+        }
+
+        .genre-tag {
+            display: block;
+            margin-top: var(--space-2);
+            font-family: var(--font-sans);
+            font-size: var(--caption);
+            color: var(--accent-color);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* === Central Title Area === */
+        .cover-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-4);
+            text-align: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .decorative-icon {
+            width: 60px;
+            height: auto;
+            margin-bottom: var(--space-3);
+            opacity: 0.7;
+            filter: drop-shadow(var(--shadow-soft));
+        }
+
+        .book-title-en {
+            font-family: var(--font-display);
+            font-size: var(--title-xl);
+            font-weight: 700;
+            line-height: 0.85;
+            color: var(--primary-color);
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            margin: 0;
+            text-shadow: 2px 2px 0 rgba(212, 175, 55, 0.1);
+        }
+
+        .book-title-bn {
+            font-family: var(--font-bengali);
+            font-size: var(--title-md);
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-top: var(--space-3);
+            position: relative;
+            display: inline-block;
+            padding: 0 var(--space-4);
+        }
+
+        /* Decorative lines around Bengali title */
+        .book-title-bn::before,
+        .book-title-bn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 35px;
+            height: 2px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                var(--accent-color) 30%,
+                var(--accent-color) 70%,
+                transparent
+            );
+        }
+
+        .book-title-bn::before {
+            right: 100%;
+            margin-right: var(--space-2);
+        }
+
+        .book-title-bn::after {
+            left: 100%;
+            margin-left: var(--space-2);
+        }
+
+        .subtitle {
+            font-family: var(--font-serif);
+            font-size: var(--body-md);
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-top: var(--space-2);
+            max-width: 380px;
+            line-height: 1.4;
+        }
+
+        /* === Author Info === */
+        .author-block {
+            margin-top: var(--space-5);
+        }
+
+        .author-label {
+            font-family: var(--font-sans);
+            font-size: var(--caption);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .author-name {
+            font-family: var(--font-display);
+            font-size: var(--title-sm);
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
+        }
+
+        /* === Footer Translator Info === */
+        .cover-footer {
+            padding: 0 var(--space-4) var(--space-5);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .translator-info {
+            padding-top: var(--space-3);
+            border-top: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .translator-label {
+            font-family: var(--font-sans);
+            font-size: var(--micro);
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .translator-name {
+            font-family: var(--font-bengali);
+            font-size: var(--body-lg);
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* =============================
+           📋 COPYRIGHT PAGE (FIXED LAYOUT)
+           ============================= */
+        .copyright-page {
+            padding: var(--safe-margin);
+            display: flex;
+            flex-direction: column;
+            font-family: var(--font-sans);
+            font-size: var(--body-sm);
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .copyright-header {
+            text-align: center;
+            padding-bottom: var(--space-3);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            margin-bottom: var(--space-3);
+        }
+
+        .copyright-title {
+            font-family: var(--font-display);
+            font-size: var(--title-sm);
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .copyright-subtitle {
+            font-family: var(--font-bengali);
+            font-size: var(--body-md);
+            color: var(--accent-color);
+        }
+
+        .copyright-main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-3) var(--space-4);
+        }
+
+        .copyright-section {
+            margin-bottom: 0;
+        }
+
+        .copyright-section h3 {
+            font-family: var(--font-sans);
+            font-size: var(--caption);
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .copyright-section p {
+            margin: 4px 0;
+            line-height: 1.5;
+        }
+
+        .isbn-block {
+            background: var(--cream);
+            padding: var(--space-2);
+            border-radius: 4px;
+            margin-top: var(--space-1);
+            border-left: 3px solid var(--accent-color);
+        }
+
+        .isbn-label {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: var(--body-sm);
+        }
+
+        .copyright-footer {
+            text-align: center;
+            padding-top: var(--space-3);
+            border-top: 1px solid rgba(0,0,0,0.1);
+            margin-top: var(--space-3);
+            font-size: var(--caption);
+            color: var(--text-muted);
+        }
+
+        .copyright-footer p {
+            margin: 4px 0;
+        }
+
+        /* Full width sections */
+        .copyright-section.full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* =============================
+           📑 TABLE OF CONTENTS (FIXED)
+           ============================= */
+        .index-page {
+            padding: var(--safe-margin);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .index-header {
+            text-align: center;
+            margin-bottom: var(--space-5);
+            position: relative;
+        }
+
+        .index-header::after {
+            content: '';
+            position: absolute;
+            bottom: calc(-1 * var(--space-3));
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                var(--accent-color),
+                transparent
+            );
+        }
+
+        .index-title {
+            font-family: var(--font-display);
+            font-size: var(--title-lg);
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: var(--space-2);
+        }
+
+        .index-subtitle {
+            font-family: var(--font-sans);
+            font-size: var(--body-sm);
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* === TOC Table === */
+        .toc-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 var(--space-2);
+        }
+
+        .toc-row {
+            transition: all 0.3s ease;
+        }
+
+        .toc-row:hover {
+            transform: translateX(4px);
+        }
+
+        .toc-chapter {
+            font-family: var(--font-bengali);
+            font-size: var(--body-md);
+            font-weight: 600;
+            color: var(--text-primary);
+            padding: var(--space-2) 0;
+            padding-right: var(--space-2);
+            position: relative;
+        }
+
+        .toc-chapter::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: var(--space-2);
+            height: 1px;
+            background: repeating-linear-gradient(
+                to right,
+                var(--text-muted) 0,
+                var(--text-muted) 3px,
+                transparent 3px,
+                transparent 7px
+            );
+            opacity: 0.3;
+        }
+
+        .toc-page {
+            font-family: var(--font-display);
+            font-size: var(--title-sm);
+            font-weight: 700;
+            color: var(--accent-color);
+            text-align: right;
+            white-space: nowrap;
+            padding-left: var(--space-2);
+            width: 70px;
+        }
+
+        /* =============================
+           🎭 BACK COVER - AUTHOR BIO + CTA
+           ============================= */
+        .back-cover {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(165deg, 
+                var(--cream) 0%, 
+                var(--paper-white) 100%
+            );
+        }
+
+        /* === Author Bio Section === */
+        .bio-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-6) var(--space-5);
+            text-align: center;
+        }
+
+        .author-photo {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--premium-gold);
+            box-shadow: var(--shadow-medium);
+            margin-bottom: var(--space-4);
+            transition: transform 0.4s ease;
+        }
+
+        .author-photo:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .bio-name {
+            font-family: var(--font-display);
+            font-size: var(--title-sm);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .bio-title-tag {
+            font-family: var(--font-sans);
+            font-size: var(--caption);
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            font-weight: 700;
+            margin-bottom: var(--space-3);
+            display: block;
+        }
+
+        .bio-description {
+            font-family: var(--font-bengali);
+            font-size: var(--body-md);
+            line-height: 1.7;
+            color: var(--text-secondary);
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        /* === CTA Footer === */
+        .cta-section {
+            background: linear-gradient(135deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-dark) 100%
+            );
+            padding: var(--space-5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--space-4);
+            position: relative;
+        }
+
+        /* Premium accent stripe */
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                var(--accent-color) 0%,
+                var(--premium-gold) 50%,
+                var(--accent-color) 100%
+            );
+        }
+
+        .cta-content {
+            flex: 1;
+            max-width: 65%;
+        }
+
+        .cta-headline {
+            font-family: var(--font-display);
+            font-size: var(--title-sm);
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: var(--space-2);
+            line-height: 1.2;
+        }
+
+        .cta-text {
+            font-family: var(--font-bengali);
+            font-size: var(--body-md);
+            color: rgba(255,255,255,0.85);
+            line-height: 1.6;
+        }
+
+        .qr-container {
+            background: white;
+            padding: var(--space-2);
+            border-radius: 8px;
+            box-shadow: var(--shadow-medium);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--premium-gold);
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .qr-container:hover {
+            transform: scale(1.08) rotate(-2deg);
+        }
+
+        .qr-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 4px;
+        }
+
+        /* =============================
+           🖨️ PRINT OPTIMIZATION
+           ============================= */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                animation: none;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                color-adjust: exact !important;
+            }
+
+            .toc-row:hover,
+            .author-photo:hover,
+            .qr-container:hover {
+                transform: none;
+            }
+        }
+
+        /* =============================
+           📱 RESPONSIVE PREVIEW
+           ============================= */
+        @media screen and (max-width: 900px) {
+            body {
+                padding: 24px;
+            }
+
+            .page {
+                transform: scale(0.7);
+                transform-origin: top center;
+                margin-bottom: 24px;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            
+            .page {
+                transform: scale(0.5);
+            }
+        }
+
+        /* =============================
+           🎯 UTILITY CLASSES
+           ============================= */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-bold { font-weight: 700; }
+        .uppercase { text-transform: uppercase; }
+
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         📖 FRONT COVER PAGE
+         ============================================ -->
+    <div class="page front-cover">
+        <!-- Decorative Corners -->
+        <div class="cover-flourish flourish-tl"></div>
+        <div class="cover-flourish flourish-br"></div>
+
+        <!-- Header: Publisher Brand -->
+        <div class="cover-header">
+            <div class="publisher-badge">THE HIDDEN SHELF CLASSICS</div>
+            <span class="genre-tag">Political Philosophy</span>
+        </div>
+
+        <!-- Main: Book Title & Author -->
+        <div class="cover-main">
+            <svg class="decorative-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 10 L60 40 L90 40 L65 60 L75 90 L50 70 L25 90 L35 60 L10 40 L40 40 Z" 
+                      fill="none" stroke="#d4af37" stroke-width="2"/>
+            </svg>
+            
+            <h1 class="book-title-en">THE<br>PRINCE</h1>
+            
+            <div class="book-title-bn">দ্য প্রিন্স</div>
+            
+            <p class="subtitle">A Timeless Manual on Power, Politics, and Leadership</p>
+
+            <div class="author-block">
+                <span class="author-label">Original Masterpiece By</span>
+                <div class="author-name">Niccolò Machiavelli</div>
+            </div>
+        </div>
+
+        <!-- Footer: Translator Info -->
+        <div class="cover-footer">
+            <div class="translator-info">
+                <span class="translator-label">Bengali Translation & Analysis By</span>
+                <div class="translator-name">তৌহিদুল ইসলাম</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         📜 COPYRIGHT PAGE (FIXED LAYOUT)
+         ============================================ -->
+    <div class="page copyright-page">
+        <div class="copyright-header">
+            <h2 class="copyright-title">THE PRINCE</h2>
+            <div class="copyright-subtitle">দ্য প্রিন্স</div>
+        </div>
+
+        <div class="copyright-main">
+            <div class="copyright-section">
+                <h3>Original Work</h3>
+                <p><strong>Author:</strong> Niccolò Machiavelli</p>
+                <p><strong>Published:</strong> 1532 (Posthumous)</p>
+                <p><strong>Language:</strong> Italian</p>
+            </div>
+
+            <div class="copyright-section">
+                <h3>This Edition</h3>
+                <p><strong>Translator:</strong> তৌহিদুল ইসলাম</p>
+                <p><strong>Publisher:</strong> The Hidden Shelf</p>
+                <p><strong>Edition:</strong> February 2026</p>
+                <p><strong>Type:</strong> Digital & Print</p>
+            </div>
+
+            <div class="copyright-section full-width">
+                <h3>ISBN Information</h3>
+                <div class="isbn-block">
+                    <p class="isbn-label">ISBN-13: 978-0-123456-78-9</p>
+                    <p class="isbn-label">ISBN-10: 0-123456-78-X</p>
+                </div>
+            </div>
+
+            <div class="copyright-section full-width">
+                <h3>Copyright Notice</h3>
+                <p>© 2026 The Hidden Shelf. All rights reserved. Translation, introduction, and analysis © তৌহিদুল ইসলাম. No part of this publication may be reproduced without prior written permission.</p>
+            </div>
+
+            <div class="copyright-section">
+                <h3>Disclaimer</h3>
+                <p>The original text is in public domain. This edition contains original Bengali translation and analysis.</p>
+            </div>
+
+            <div class="copyright-section">
+                <h3>Contact</h3>
+                <p><strong>Publisher:</strong> The Hidden Shelf</p>
+                <p><strong>Web:</strong> thehiddenshelf.com</p>
+                <p><strong>Email:</strong> books@thehiddenshelf.com</p>
+            </div>
+        </div>
+
+        <div class="copyright-footer">
+            <p>Designed & Published in Bangladesh</p>
+            <p>Printed on acid-free archival paper</p>
+        </div>
+    </div>
+
+    <!-- ============================================
+         📑 TABLE OF CONTENTS (INDEX)
+         ============================================ -->
+    <div class="page index-page">
+        <div class="index-header">
+            <h2 class="index-title">Index</h2>
+            <span class="index-subtitle">Strategic Breakdown</span>
+        </div>
+
+        <table class="toc-table">
+            <tr class="toc-row">
+                <td class="toc-chapter">ভূমিকা ও প্রেক্ষাপট</td>
+                <td class="toc-page">০৩</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ১: বিভিন্ন প্রকার রাজতন্ত্র</td>
+                <td class="toc-page">০৫</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ২: বংশানুক্রমিক রাজতন্ত্র</td>
+                <td class="toc-page">০৯</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ৩: মিশ্র রাজতন্ত্র ও তার চ্যালেঞ্জ</td>
+                <td class="toc-page">১২</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ৪: আলেকজান্ডারের সাম্রাজ্য দখল</td>
+                <td class="toc-page">১৮</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ৫: রাজনৈতিক কৌশল ও নৈতিকতা</td>
+                <td class="toc-page">২৪</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ৬: সামরিক শক্তি ও প্রতিরক্ষা</td>
+                <td class="toc-page">৩১</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ৭: নেতৃত্বের মনোবিজ্ঞান</td>
+                <td class="toc-page">৩৮</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">অধ্যায় ৮: ভাগ্য এবং স্বাধীন ইচ্ছা</td>
+                <td class="toc-page">৪৫</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">উপসংহার: আধুনিক প্রাসঙ্গিকতা</td>
+                <td class="toc-page">৫২</td>
+            </tr>
+            <tr class="toc-row">
+                <td class="toc-chapter">পরিশিষ্ট: ঐতিহাসিক প্রেক্ষাপট</td>
+                <td class="toc-page">৬০</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ============================================
+         🎭 BACK COVER PAGE
+         ============================================ -->
+    <div class="page back-cover">
+        <!-- Author Bio Section -->
+        <div class="bio-section">
+            <img src="https://i.pravatar.cc/160?img=12" 
+                 alt="Translator Photo" 
+                 class="author-photo">
+            
+            <h3 class="bio-name">তৌহিদুল ইসলাম</h3>
+            <span class="bio-title-tag">FOUNDER, THE HIDDEN SHELF</span>
+            
+            <p class="bio-description">
+                একজন স্ট্র্যাটেজিক থিঙ্কার এবং কনটেন্ট স্ট্র্যাটেজিস্ট। তিনি জটিল জিও-পলিটিক্যাল এবং হিস্টোরিক্যাল ইভেন্টগুলোকে বর্তমান সময়ের প্রেক্ষাপটে বিশ্লেষণ করেন এবং লুকানো জ্ঞানকে সাধারণ মানুষের কাছে পৌঁছে দেওয়ার লক্ষ্যে কাজ করছেন। তার কাজের মূল উদ্দেশ্য হলো শক্তি, রাজনীতি এবং মানব আচরণের গভীর দর্শন সবার কাছে সহজবোধ্য করে তোলা।
+            </p>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <div class="cta-content">
+                <h3 class="cta-headline">গোপন আলোচনায় যোগ দিন</h3>
+                <p class="cta-text">
+                    আমাদের এক্সক্লুসিভ স্ট্র্যাটেজিক কমিউনিটিতে যুক্ত হয়ে এই বইয়ের ওপর গভীর আলোচনায় অংশ নিন। শেয়ার করুন আপনার চিন্তাভাবনা এবং শিখুন অন্যদের দৃষ্টিভঙ্গি থেকে।
+                </p>
+            </div>
+            
+            <div class="qr-container">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://facebook.com/groups/hidden-shelf" 
+                     alt="QR Code">
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
